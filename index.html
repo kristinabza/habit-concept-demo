@@ -28,7 +28,7 @@ nav{height:60px;border:1px solid var(--line);border-radius:20px;display:flex;ali
 .btn-cta .go svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
 .btn-cta:hover .go svg{transform:translateY(4px)}
 .hero{position:relative;margin-top:20px;min-height:0;border-radius:40px;background:linear-gradient(247deg,#E4F2FC 0%,#A3D3F5 100%);padding:60px;display:flex;flex-direction:column}
-.photo{position:absolute;right:-30px;bottom:0;height:calc(100% + 17px);width:auto;pointer-events:none;z-index:1}
+.photo{position:absolute;right:-30px;bottom:0;height:min(calc(100% + 17px),720px);width:auto;pointer-events:none;z-index:1}
 .copy{position:relative;z-index:2}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:16px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
 .eyebrow svg{width:24px;height:24px;flex:none}
@@ -80,8 +80,9 @@ h1 .w2{font-weight:600}
 .btn-cta .go svg{stroke:var(--orange);transition:stroke .35s}
 .btn-cta:hover .go svg{stroke:var(--blue);animation:nudge .9s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
-.cards{grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
-.card{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;row-gap:10px;padding:16px}
+.cards{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;font-size:clamp(40px,4.5vw,64px);width:min(100%,9.2em)}
+.cards>*{font-size:16px}
+.card{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;row-gap:8px;padding:14px 14px 16px;background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.85);}
 .card>div{display:contents}
 .card{align-content:start}
 .card h3{grid-column:2;grid-row:1}
@@ -96,7 +97,22 @@ h1 .w2{font-weight:600}
 .play .eyebrow .tick{animation:drawT .4s ease .65s both}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.3)}100%{transform:scale(1)}}
 @keyframes fillB{from{fill:#fff}to{fill:var(--blue)}}
-@media(max-width:900px){.cards{grid-template-columns:1fr;margin-top:24px}.card{display:grid}.btn-cta{align-self:stretch;justify-content:space-between}}
+@media(max-width:900px){.cards{grid-template-columns:1fr;margin-top:24px;width:auto}.card{display:grid}.btn-cta{align-self:stretch;justify-content:space-between}}
+/* компактная версия: кнопка под плашками */
+.hero{padding:48px}
+h1{font-size:clamp(40px,3.9vw,56px)}
+.lead{margin-top:20px}
+.cards{font-size:clamp(40px,3.9vw,56px);width:min(100%,12.4em);margin-top:32px;gap:10px}
+.cards>*{font-size:16px}
+.card{padding:12px 12px 14px;column-gap:8px;row-gap:6px}
+.card .ic{width:32px;height:32px;border-radius:9px;background:#fff;box-shadow:0 1px 3px rgba(24,81,159,.12)}
+.card h3{font-size:16px;line-height:20px}
+.card p{font-size:12.5px;line-height:17px}
+.btn-cta{align-self:flex-start;justify-self:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;margin-top:24px;padding:8px 8px 8px 20px;border-radius:14px;font-size:16px;line-height:1.2}
+.btn-cta .go{width:32px;height:32px;border-radius:9px;align-self:auto}
+.btn-cta .go svg{width:18px;height:18px}
+.photo{height:min(calc(100% + 24px),740px)}
+@media(max-width:900px){.hero{padding:32px 20px}.cards{width:auto;margin-top:24px}.btn-cta{align-self:stretch;justify-content:space-between}}
 </style></head>
 <body class="pre">
 <div class="wrap">
