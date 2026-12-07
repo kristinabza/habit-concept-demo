@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Всего одна привычка — прототип</title>
+<title>Всего одна привычка — прототип (сравнение)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap">
 <style>
 :root{--ink:#111;--ink8:rgba(17,17,17,.8);--blue:#18519F;--line:#CFDCE8;--orange:#EC6A00;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -26,20 +26,19 @@ nav{height:60px;border:1px solid var(--line);border-radius:20px;display:flex;ali
 .btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .btn-nav{background:var(--blue);--bg2:#0E3A78;padding:6px 16px 7px;border-radius:14px}
 
-/* CTA — в свободной ячейке сетки, того же размера, что плашки */
-.btn-cta{--i:5;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:12px;align-self:stretch;justify-self:stretch;padding:14px 14px 16px;border-radius:20px;font-size:20px;line-height:24px;font-weight:600;background:linear-gradient(160deg,#F47A12 0%,#E25F00 100%);box-shadow:0 10px 28px -12px rgba(236,106,0,.55);transition:background .35s var(--ease),box-shadow .35s var(--ease)}
+/* CTA — обычная кнопка под лидом */
+.btn-cta{display:inline-flex;align-items:center;gap:18px;margin-top:32px;padding:10px 10px 10px 24px;border-radius:16px;font-size:18px;font-weight:600;background:linear-gradient(160deg,#F47A12 0%,#E25F00 100%);box-shadow:0 10px 28px -12px rgba(236,106,0,.55);transition:background .35s var(--ease),box-shadow .35s var(--ease)}
 .btn-cta:before{display:none}
 .btn-cta:hover{background:var(--blue);box-shadow:0 10px 28px -12px rgba(24,81,159,.55)}
 .btn-cta:focus-visible{outline-color:#fff;box-shadow:0 0 0 4px var(--blue)}
-.cta-t small{display:block;margin-top:6px;font-size:13px;line-height:18px;font-weight:500;opacity:.85}
-.btn-cta .go{align-self:flex-end;width:42px;height:42px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
+.btn-cta .go{width:38px;height:38px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
 .btn-cta .go svg{width:22px;height:22px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
 .btn-cta:hover .go svg{stroke:var(--blue);animation:nudge .9s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 
 /* ---------- hero ---------- */
-.hero{overflow-y: clip;position:relative;margin-top:20px;border-radius:40px;background:linear-gradient(247deg,#E4F2FC 0%,#A3D3F5 100%);padding:60px;display:flex;flex-direction:column}
-.photo{position:absolute;right:-24px;bottom:-24px;height:min(calc(100%),740px);width:auto;pointer-events:none;z-index:1}
+.hero{overflow-y:clip;position:relative;margin-top:20px;border-radius:40px;background:linear-gradient(247deg,#E4F2FC 0%,#A3D3F5 100%);padding:60px;display:flex;flex-direction:column}
+.photo{position:absolute;right:-24px;bottom:-24px;height:min(100%,740px);width:auto;pointer-events:none;z-index:1}
 .copy{position:relative;z-index:2}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:16px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
 .eyebrow svg{width:24px;height:24px;flex:none}
@@ -51,12 +50,18 @@ h1 .w2{font-weight:600}
 .lead{max-width:522px;margin:24px 0 0;font-size:18px;line-height:27px;color:var(--ink8)}
 
 /* ---------- плашки ---------- */
-.cards{position:relative;z-index:2;margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:clamp(40px,4.5vw,64px);width:min(100%,10.5em)}
+.cards{position:relative;z-index:2;margin-top:60px;display:grid;counter-reset:step;grid-template-columns:repeat(3,1fr);gap:12px;font-size:clamp(40px,4.5vw,64px);width:min(100%,10.5em)}
 .cards>*{font-size:16px}
 .card{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:start;column-gap:10px;row-gap:8px;padding:14px 14px 16px;border:1px solid rgba(255,255,255,.85);border-radius:20px;color:inherit;
   background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
   box-shadow:0 1px 2px rgba(24,81,159,.06),0 8px 24px -12px rgba(24,81,159,.18)}
 .card>div{display:contents}
+.card{counter-increment:step}
+.cards{grid-template-columns:repeat(5,1fr);width:100%;gap:10px}
+.card{padding:12px 12px 14px}
+.card{background:rgba(255,255,255,.88)}
+.hero{padding-bottom:72px}
+.card:after{content:"0" counter(step);position:absolute;top:12px;right:14px;font-size:12px;font-weight:700;letter-spacing:.04em;color:rgba(24,81,159,.45)}
 .card .ic{grid-row:1;width:36px;height:36px;border-radius:10px;background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(24,81,159,.12);display:grid;place-items:center}
 .card .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card h3{grid-column:2;grid-row:1;margin:0;color:var(--blue);font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.005em}
@@ -72,7 +77,7 @@ h1 .w2{font-weight:600}
 .play .eyebrow .tick{animation:drawT .4s ease .65s both}
 .play .w1{animation:slim 1.3s cubic-bezier(.6,0,.3,1) .9s both}
 .play .w2{animation:slim2 .7s cubic-bezier(.4,0,.2,1) 2s both}
-.play .card,.play .btn-cta{animation:rise .8s var(--ease) calc(2.7s + var(--i,0)*.1s) both}
+.play .card{animation:rise .7s var(--ease) calc(2.7s + var(--i,0)*.22s) both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.3)}100%{transform:scale(1)}}
 @keyframes fillB{from{fill:#fff}to{fill:var(--blue)}}
@@ -83,13 +88,12 @@ h1 .w2{font-weight:600}
 
 /* ---------- адаптив ---------- */
 @media(max-width:900px){
+  .card,.card:nth-child(n+4){grid-column:auto}
   .hero{padding:32px 20px}
   .photo{display:none}
   .menu a:not(.btn-nav){display:none}
   h1{white-space:normal}
   .cards{grid-template-columns:repeat(2,1fr);margin-top:24px;width:auto}
-  .btn-cta{grid-column:1/-1;flex-direction:row;align-items:center}
-  .btn-cta .go{align-self:auto}
 }
 @media(max-width:600px){
   .cards{grid-template-columns:1fr}
@@ -97,6 +101,20 @@ h1 .w2{font-weight:600}
   .lead{font-size:16px;line-height:24px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* ===== режим «Сетка с кнопкой» (вариант клиента) ===== */
+body.vgrid .hero{padding-bottom:60px}
+body.vgrid .cards{grid-template-columns:repeat(3,1fr);width:min(100%,10.5em);gap:12px;margin-top:36px}
+body.vgrid .card{padding:14px 14px 16px;background:rgba(255,255,255,.7)}
+body.vgrid .card:after{display:none}
+body.vgrid .btn-cta{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:12px;margin-top:0;padding:14px 14px 16px;border-radius:20px;font-size:20px;line-height:24px;--i:5}
+body.vgrid .btn-cta .go{align-self:flex-end;width:42px;height:42px}
+body.vgrid.play .card,body.vgrid.play .btn-cta{animation:rise .8s var(--ease) calc(2.7s + var(--i,0)*.1s) both}
+.switch{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;gap:4px;padding:4px;background:var(--ink);border-radius:99px}
+.switch button{border:0;border-radius:99px;padding:8px 14px;font:600 14px Manrope,sans-serif;background:transparent;color:#fff;cursor:pointer}
+.switch button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+@media(max-width:900px){body.vgrid .cards{grid-template-columns:repeat(2,1fr);width:auto}body.vgrid .btn-cta{grid-column:1/-1;flex-direction:row;align-items:center}body.vgrid .btn-cta .go{align-self:auto}}
+@media(max-width:600px){body.vgrid .cards{grid-template-columns:1fr}}
 </style></head>
 <body class="play">
 <div class="wrap">
@@ -109,16 +127,17 @@ h1 .w2{font-weight:600}
 <div class="eyebrow"><svg viewBox="0 0 24 24"><rect class="box" x="1" y="1" width="22" height="22" rx="6"></rect><path class="tick" d="M6.5 12.5l3.8 3.8 7.2-8"></path></svg><span>Безлекарственный способ изменить судьбу</span></div>
 <h1><span style="display:block"><span class="w1">Похудение</span></span><span style="display:block">через <span class="w2">идентичность</span></span></h1>
 <p class="lead">Как за 100 дней создать новые привычки, стать другим человеком и обрести свой «идеальный» вес</p>
+<a href="#" class="btn btn-cta"><span class="cta-t">Узнать подробнее</span><span class="go"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span></a>
 </div>
 <div class="cards">
 <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"></path><path d="M10 8.5l4 2.5-4 2.5z"></path><path d="M8 20h8"></path></svg></span><div><h3>Онлайн курс</h3><p>Пошаговая инструкция по формированию новых привычек</p></div></div>
 <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"></path></svg></span><div><h3>Еда</h3><p>Меню, отключающее дикий голод</p></div></div>
-<div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"></path></svg></span><div><h3>Активности</h3><p>Жиросжигающие тренировки на каждый день</p></div></div>
-<div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg></span><div><h3>Эмоции</h3><p>Практики для защиты от стресса и заедания</p></div></div>
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"></path></svg></span><div><h3>Активности</h3><p>Жиросжигающие тренировки на каждый день</p></div></div>
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg></span><div><h3>Эмоции</h3><p>Практики для защиты от стресса и заедания</p></div></div>
 <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3.5"></circle></svg></span><div><h3>МЭД</h3><p>Минимально эффективная доза: 5% усилий - 60% результата</p></div></div>
-<a href="#" class="btn btn-cta"><span class="cta-t">Узнать подробнее</span><span class="go"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span></a>
 </div>
 </section></div>
+<div class="switch"><button data-v="v5" aria-pressed="true">5 в ряд</button><button data-v="vgrid" aria-pressed="false">Сетка с кнопкой</button></div>
 <button class="replay" id="r">↻ Повторить анимацию</button>
 <script>
 const b=document.body;
@@ -126,5 +145,7 @@ function play(){b.classList.remove('play');void b.offsetWidth;b.classList.add('p
 document.fonts.ready.then(play);
 document.getElementById('r').onclick=play;
 document.querySelectorAll('.btn').forEach(e=>e.addEventListener('pointerenter',ev=>{const r=e.getBoundingClientRect();e.style.setProperty('--x',ev.clientX-r.left+'px');e.style.setProperty('--y',ev.clientY-r.top+'px')}));
+const cta=document.querySelector('.btn-cta'),copy=document.querySelector('.copy'),cards=document.querySelector('.cards');
+document.querySelectorAll('.switch button').forEach(x=>x.onclick=()=>{const g=x.dataset.v==='vgrid';b.classList.toggle('vgrid',g);(g?cards:copy).appendChild(cta);document.querySelectorAll('.switch button').forEach(y=>y.setAttribute('aria-pressed',y===x));play()});
 </script>
 </body></html>
