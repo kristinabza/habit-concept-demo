@@ -27,7 +27,7 @@ nav{height:60px;border:1px solid var(--line);border-radius:20px;display:flex;ali
 .btn-cta .go{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
 .btn-cta .go svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
 .btn-cta:hover .go svg{transform:translateY(4px)}
-.hero{position:relative;margin-top:20px;min-height:0;border-radius:40px;background:linear-gradient(247deg,#E4F2FC 0%,#A3D3F5 100%);padding:60px 60px 40px;display:flex;flex-direction:column}
+.hero{position:relative;margin-top:20px;min-height:0;border-radius:40px;background:linear-gradient(247deg,#E4F2FC 0%,#A3D3F5 100%);padding:60px;display:flex;flex-direction:column}
 .photo{position:absolute;right:-30px;bottom:0;height:calc(100% + 17px);width:auto;pointer-events:none;z-index:1}
 .copy{position:relative;z-index:2}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:16px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
@@ -37,7 +37,7 @@ nav{height:60px;border:1px solid var(--line);border-radius:20px;display:flex;ali
 h1{margin:24px 0 0;font-size:clamp(40px,4.5vw,64px);line-height:1.1;font-weight:400;letter-spacing:-.01em;white-space:nowrap}
 h1 .w1{display:inline-block;font-weight:400}
 h1 .w2{font-weight:600}
-.lead{max-width:522px;margin:20px 0 0;font-size:18px;line-height:27px;color:var(--ink8)}
+.lead{max-width:522px;margin:24px 0 0;font-size:18px;line-height:27px;color:var(--ink8)}
 .card{position:relative;display:block;color:inherit;text-decoration:none}
 .card h3{margin:0;color:var(--blue);font-weight:600;position:relative}
 .card p{margin:0;color:rgba(17,17,17,.85);position:relative}
@@ -74,18 +74,21 @@ h1 .w2{font-weight:600}
 .card:nth-child(1){--i:0}.card:nth-child(2){--i:1}.card:nth-child(3){--i:2}.card:nth-child(4){--i:3}.card:nth-child(5){--i:4}
 .btn-cta{--i:5}
 .btn-cta:before{display:none}
-.btn-cta{display:inline-flex;align-self:flex-start;justify-self:auto;align-items:center;gap:18px;margin-top:28px;padding:10px 10px 10px 24px;border-radius:16px;font-size:18px;font-weight:600;transition:background .35s var(--ease)}
+.btn-cta{display:inline-flex;align-self:flex-start;justify-self:auto;align-items:center;gap:18px;margin-top:32px;padding:10px 10px 10px 24px;border-radius:16px;font-size:18px;font-weight:600;transition:background .35s var(--ease)}
 .btn-cta:hover{background:var(--blue)}
 .btn-cta .go{width:38px;height:38px;border-radius:11px;background:#fff}
 .btn-cta .go svg{stroke:var(--orange);transition:stroke .35s}
 .btn-cta:hover .go svg{stroke:var(--blue);animation:nudge .9s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .cards{grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
-.card{flex-direction:column;gap:10px;padding:14px 14px 16px}
-.card .ic{width:38px;height:38px;border-radius:11px}
-.card h3{font-size:17px;margin-bottom:4px}
+.card{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;row-gap:10px;padding:16px}
+.card>div{display:contents}
+.card{align-content:start}
+.card h3{grid-column:2;grid-row:1}
+.card p{grid-column:1/-1;grid-row:2}
+.card .ic{width:36px;height:36px;border-radius:10px;grid-row:1}
+.card h3{font-size:17px;margin:0;line-height:22px}
 .card p{font-size:13px;line-height:18px}
-.card .num{right:14px;top:12px}
 /* чекбокс: рамка «подпрыгивает», заливается синим, галочка рисуется белой */
 .eyebrow .tick{stroke:#fff;stroke-width:2.4;stroke-dashoffset:20}
 .play .eyebrow svg{animation:pop .55s var(--ease) .3s both}
@@ -93,7 +96,7 @@ h1 .w2{font-weight:600}
 .play .eyebrow .tick{animation:drawT .4s ease .65s both}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.3)}100%{transform:scale(1)}}
 @keyframes fillB{from{fill:#fff}to{fill:var(--blue)}}
-@media(max-width:900px){.cards{grid-template-columns:1fr;margin-top:24px}.card{flex-direction:row}.btn-cta{align-self:stretch;justify-content:space-between}}
+@media(max-width:900px){.cards{grid-template-columns:1fr;margin-top:24px}.card{display:grid}.btn-cta{align-self:stretch;justify-content:space-between}}
 </style></head>
 <body class="pre">
 <div class="wrap">
@@ -107,7 +110,7 @@ h1 .w2{font-weight:600}
 <h1><span class="l1" style="display:block"><span class="w1">Похудение</span></span><span class="l2" style="display:block">через <span class="w2">идентичность</span></span></h1>
 <p class="lead">Как за 100 дней создать новые привычки, стать другим человеком и обрести свой «идеальный» вес</p>
 </div>
-<div class="cards"><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M10 8.5l4 2.5-4 2.5z"/><path d="M8 20h8"/></svg></span><div><h3>Онлайн курс</h3><p>Пошаговая инструкция по формированию новых привычек</p></div><span class="num">01</span></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/></svg></span><div><h3>Еда</h3><p>Меню, отключающее дикий голод</p></div><span class="num">02</span></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><div><h3>Активности</h3><p>Жиросжигающие тренировки на каждый день</p></div><span class="num">03</span></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h3>Эмоции</h3><p>Практики для защиты от стресса и заедания</p></div><span class="num">04</span></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><h3>МЭД</h3><p>Минимально эффективная доза: 5% усилий - 60% результата</p></div><span class="num">05</span></div></div>
+<div class="cards"><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M10 8.5l4 2.5-4 2.5z"/><path d="M8 20h8"/></svg></span><div><h3>Онлайн курс</h3><p>Пошаговая инструкция по формированию новых привычек</p></div></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M14 7c0-1.5 1.5-1.5 1.5-3"/></svg></span><div><h3>Еда</h3><p>Меню, отключающее дикий голод</p></div></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><div><h3>Активности</h3><p>Жиросжигающие тренировки на каждый день</p></div></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h3>Эмоции</h3><p>Практики для защиты от стресса и заедания</p></div></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><h3>МЭД</h3><p>Минимально эффективная доза: 5% усилий - 60% результата</p></div></div></div>
 <a href="#" class="btn btn-cta"><span>Узнать подробнее</span><span class="go"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
 </section></div>
 <button class="replay" id="r">↻ Повторить анимацию</button>
